@@ -61,6 +61,25 @@
                             <i class="bi bi-list-ul"></i> Товары
                         </a>
                     </li>
+                    
+                    <!-- НАЧАЛО ДОБАВЛЕННОГО КОДА ДЛЯ ЗАКАЗОВ -->
+                    {% if user.is_authenticated %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'orders:order_list' %}">
+                                <i class="bi bi-box-seam"></i> Заказы
+                            </a>
+                        </li>
+                        
+                        <!-- Эту кнопку увидит только клиент -->
+                        {% if user.is_client %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'orders:order_create' %}">
+                                    <i class="bi bi-cart-plus"></i> Оформить заказ
+                                </a>
+                            </li>
+                        {% endif %}
+                    {% endif %}
+                    <!-- КОНЕЦ ДОБАВЛЕННОГО КОДА -->
 
                 </ul>
 
